@@ -4,24 +4,18 @@ dotenv.config({
 });
 
 import connectDB from "./db/index.js";
+import { app } from "./app.js";
 
-connectDB();
-
-/*
-import express from "express";
-const app = express();
-(async () => {
-  try {
-    await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`);
+connectDB()
+  .then(() => {
     app.on("error", (err) => {
-      console.log(err);
+      console.log("ERR: ", err);
       throw err;
     });
-    app.listen(process.env.PORT, () => {
-      console.log(`Server started at port ${process.env.PORT}`);
+    app.listen(process.env.PORT || 8080, () => {
+      console.log(`Server is runnning on localhost: ${process.env.PORT}`);
     });
-  } catch (err) {
-    console.log(err);
-    throw err;
-  }
-})();*/
+  })
+  .catch((err) => {
+    console.log("MONGODB connection failed !!!", err);
+  });
