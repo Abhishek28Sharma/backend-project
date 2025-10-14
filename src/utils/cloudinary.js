@@ -18,7 +18,8 @@ const uploadOnCloudinary = async (localFilePath) => {
     });
 
     // file has been uploaded successfully
-    console.log("File is uploaded on Cloudinary ", response.url);
+    fs.unlinkSync(localFilePath);
+    // console.log("File is uploaded on Cloudinary ", response);
     return response;
   } catch (err) {
     fs.unlinkSync(localFilePath); //remove the locally saved temporary file as the upload operation got failed

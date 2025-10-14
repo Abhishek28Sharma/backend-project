@@ -5,6 +5,7 @@ import { uploadOnCloudinary } from "../utils/cloudinary.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 
 const registerUser = asyncHandler(async (req, res) => {
+  // console.log("working...");
   // get user details from frontend
   // validation - not empty
   // check if user already exists: username, email
@@ -16,7 +17,7 @@ const registerUser = asyncHandler(async (req, res) => {
   // return res
 
   const { username, email, fullname, avatar, coverImage, password } = req.body;
-  console.log(username, email, fullname, password);
+  // console.log(username, email, fullname, password);
 
   if (
     [fullname, email, username, password].some((field) => field?.trim() === "")
@@ -33,15 +34,20 @@ const registerUser = asyncHandler(async (req, res) => {
   const avatarLocalPath = req.files?.avatar[0]?.path;
   const coverImageLocalPath = req.files?.coverImage[0]?.path;
 
+  // let coverImageLocalPath;
+  // if (res.files && Array.isArray(res.files) && res.files.length > 0) {
+  //   coverImageLocalPath = res.files.coverImage[0]?.path;
+  // }
+
   if (!avatarLocalPath) {
     throw new ApiError(400, "Avatar is required");
   }
   const avatarResponse = await uploadOnCloudinary(avatarLocalPath);
   const coverImageResponse = await uploadOnCloudinary(coverImageLocalPath);
 
-  if (!avatar) {
-    throw new ApiError(400, "Avatar is Required");
-  }
+  // if (!avatarResponse) {
+  //   throw new ApiError(400, "Avatar is Required");
+  // }
   const user = await User.create({
     fullname,
     username: username.toLowerCase(),

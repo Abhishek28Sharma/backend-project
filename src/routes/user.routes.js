@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { registerUser } from "../controllers/user.controllers.js";
-import { storage } from "../middlewares/multer.middleware.js";
+import { upload } from "../middlewares/multer.middleware.js";
 
 const router = Router();
 
 router.route("/register").post(
-  storage.fields([
+  upload.fields([
     {
       name: "avatar",
       maxCount: 1,
